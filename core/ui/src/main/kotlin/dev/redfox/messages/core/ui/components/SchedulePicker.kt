@@ -108,6 +108,7 @@ fun SchedulePicker(
                         onClick = { custom = true },
                         icon = painterResource(R.drawable.ic_schedule),
                     )
+                    ExactAlarmOffer(Modifier.padding(top = BrSpacing.M, bottom = BrSpacing.L))
                 } else {
                     val is24h = remember { android.text.format.DateFormat.is24HourFormat(context) }
                     val defaultTime = now.plusHours(1)

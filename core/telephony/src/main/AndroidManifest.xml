@@ -15,7 +15,6 @@
     <uses-permission android:name="android.permission.VIBRATE" />
     <!-- Android 16 live updates: the OTP chip / island. -->
     <uses-permission android:name="android.permission.POST_PROMOTED_NOTIFICATIONS" />
-    <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
 
     <application>
         <!-- The four components Android requires before it offers an app as the default SMS app. -->

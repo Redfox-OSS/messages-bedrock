@@ -22,8 +22,8 @@ import javax.inject.Inject
 import javax.inject.Singleton
 
 /**
- * Exact alarms for scheduled messages. `USE_EXACT_ALARM` (granted at install for messaging
- * apps) lets `setExactAndAllowWhileIdle` fire on time even in Doze.
+ * Alarms for scheduled messages: exact when the user has allowed "Alarms & reminders", otherwise
+ * within ten minutes (the shortest window Android gives), or later still if the phone is in deep sleep.
  */
 @Singleton
 class ScheduledAlarms @Inject constructor(
@@ -32,7 +32,13 @@ class ScheduledAlarms @Inject constructor(
     private val alarmManager get() = context.getSystemService(AlarmManager::class.java)
 
     fun set(id: Long, sendAt: Long) {
-        alarmManager.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, sendAt, pendingIntent(id))
+        val alarms = alarmManager
+        if (alarms.canScheduleExactAlarms()) {
+            alarms.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, sendAt, pendingIntent(id))
+        } else {
+            // Not setAndAllowWhileIdle: Android gives itself up to an hour for those.
+            alarms.setWindow(AlarmManager.RTC_WAKEUP, sendAt, INEXACT_WINDOW_MS, pendingIntent(id))
+        }
     }
 
     fun cancel(id: Long) = alarmManager.cancel(pendingIntent(id))
@@ -47,8 +53,34 @@ class ScheduledAlarms @Inject constructor(
     internal companion object {
         const val ACTION_SEND = "dev.redfox.messages.SEND_SCHEDULED"
         const val EXTRA_ID = "id"
+        const val INEXACT_WINDOW_MS = 10 * 60_000L
     }
 }
+
+/**
+ * Taking the exact alarm permission away makes Android drop the app's exact alarms without telling it, so
+ * every app start puts them back. Setting an alarm again replaces it. A message that is already overdue goes
+ * through its alarm too, never straight to the radio, so it can't be sent twice; one due this very minute is
+ * left alone, because its alarm may be what started the app.
+ */
+@Singleton
+class ScheduledRearm @Inject constructor(
+    private val dao: ScheduledDao,
+    private val alarms: ScheduledAlarms,
+) {
+    suspend operator fun invoke(now: Long = System.currentTimeMillis()) {
+        dao.pending().forEach { message -> rearmAt(message.sendAt, now)?.let { alarms.set(message.id, it) } }
+    }
+}
+
+/** When to set a pending message's alarm at app start, or null to leave it to the alarm it already has. */
+internal fun rearmAt(sendAt: Long, now: Long): Long? = when {
+    sendAt > now -> sendAt
+    sendAt < now - OVERDUE_GRACE_MS -> now + 1_000
+    else -> null
+}
+
+private const val OVERDUE_GRACE_MS = 60_000L
 
 /** Sends a stored scheduled message now: hands it to the radio and removes it from the schedule. */
 @Singleton
@@ -112,7 +144,13 @@ class ScheduledRestoreReceiver : BroadcastReceiver() {
     @Inject @Dispatcher(MessagesDispatcher.IO) lateinit var io: CoroutineDispatcher
 
     override fun onReceive(context: Context, intent: Intent) {
-        if (intent.action != Intent.ACTION_BOOT_COMPLETED && intent.action != Intent.ACTION_MY_PACKAGE_REPLACED) return
+        // The last one means exact alarms were just allowed: set again, the pending ones become exact.
+        val rearms = setOf(
+            Intent.ACTION_BOOT_COMPLETED,
+            Intent.ACTION_MY_PACKAGE_REPLACED,
+            AlarmManager.ACTION_SCHEDULE_EXACT_ALARM_PERMISSION_STATE_CHANGED,
+        )
+        if (intent.action !in rearms) return
         val pending = goAsync()
         scope.launch(io) {
             try {

@@ -18,10 +18,11 @@ android {
     namespace = "dev.redfox.messages"
 
     defaultConfig {
-        // Its own ID, so it installs beside the Obsidian Messages (only one can be the default SMS app).
-        applicationId = "dev.redfox.messages.bedrock"
-        versionCode = 3
-        versionName = "1.0.2"
+        // The original app's ID, taken over by this edition for Google Play. Same signing key, so it updates the old app
+        // (last version code 4) in place. Never change it.
+        applicationId = "dev.redfox.messages"
+        versionCode = 5
+        versionName = "1.1.0"
     }
 
     signingConfigs {

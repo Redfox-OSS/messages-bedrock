@@ -1,5 +1,6 @@
 package dev.redfox.messages.core.telephony
 
+import dev.redfox.messages.core.contacts.ContactResolver
 import android.Manifest
 import android.annotation.SuppressLint
 import android.app.Notification
@@ -46,7 +47,11 @@ object MessageLaunchExtras {
 @SuppressLint("MissingPermission")
 class IncomingMessageNotifier @Inject constructor(
     @param:ApplicationContext private val context: Context,
+    private val contacts: ContactResolver,
 ) {
+    /** The contact's name when there is one. A failed lookup must never cost the user the notification. */
+    private fun nameOf(address: String): String = runCatching { contacts.resolve(address).displayName }.getOrDefault(address)
+
     fun notifySms(sms: IncomingSms) {
         if (!canNotify()) return
         val otp = OtpExtractor.extract(sms.body)
@@ -77,7 +82,7 @@ class IncomingMessageNotifier @Inject constructor(
         if (!canNotify()) return
         ensureChannels()
         val id = FAILED_ID_BASE + address.hashCode()
-        val text = context.getString(R.string.notification_send_failed_text, address) + (reason?.let { "\n$it" } ?: "")
+        val text = context.getString(R.string.notification_send_failed_text, nameOf(address)) + (reason?.let { "\n$it" } ?: "")
         val notification = baseMessage(id, launchIntent(threadId = threadId, address = address.takeIf { threadId <= 0 }))
             .setContentTitle(context.getString(R.string.notification_send_failed_title))
             .setContentText(text)
@@ -96,7 +101,7 @@ class IncomingMessageNotifier @Inject constructor(
         ensureChannels()
         val id = notificationId(sms.address)
         val builder = baseMessage(id, launchIntent(sms.threadId, sms.address))
-            .setContentTitle(sms.address)
+            .setContentTitle(nameOf(sms.address))
             .setContentText(sms.body)
             .setStyle(NotificationCompat.BigTextStyle().bigText(sms.body))
             .setSilent(silent)

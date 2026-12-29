@@ -29,6 +29,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.animation.core.VisibilityThreshold
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dagger.hilt.android.AndroidEntryPoint
 import dev.chrisbanes.haze.rememberHazeState
@@ -38,6 +40,7 @@ import dev.redfox.messages.core.telephony.MessageLaunchExtras
 import dev.redfox.messages.core.ui.mvi.CollectEffects
 import dev.redfox.messages.core.ui.theme.MessagesTheme
 import dev.redfox.messages.feature.conversations.ConversationsKey
+import dev.redfox.messages.feature.onboarding.NotDefaultScreen
 import dev.redfox.messages.feature.onboarding.OnboardingKey
 import dev.redfox.messages.feature.search.SearchOverlay
 import dev.redfox.messages.feature.thread.ThreadKey
@@ -77,7 +80,10 @@ class MainActivity : ComponentActivity() {
                 CompositionLocalProvider(LocalHazeState provides hazeState) {
                     Box(Modifier.fillMaxSize().background(BedrockTheme.colors.background)) {
                         // Wait for the first settings read so the start destination is right.
-                        if (settings != null) {
+                        LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { viewModel.dispatch(MainIntent.Refresh) }
+                        if (settings != null && settings.onboardingCompleted && !state.isDefaultSmsApp) {
+                            NotDefaultScreen(onRefresh = { viewModel.dispatch(MainIntent.Refresh) })
+                        } else if (settings != null) {
                             MessagesShell(
                                 settings = settings,
                                 effects = viewModel.effects,

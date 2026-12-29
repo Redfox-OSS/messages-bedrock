@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
-    <!-- Scheduled messages: exact alarms (install-time for messaging apps on Android 13+),
-         and re-arming them after a reboot. -->
-    <uses-permission android:name="android.permission.USE_EXACT_ALARM" />
+    <!-- Scheduled messages: on the minute if the user allows exact alarms, a little later if not. Google Play keeps
+         USE_EXACT_ALARM for clocks and calendars, so this is the one the user turns on. Re-armed after a reboot. -->
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
 
     <application>
@@ -17,6 +17,7 @@
             <intent-filter>
                 <action android:name="android.intent.action.BOOT_COMPLETED" />
                 <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+                <action android:name="android.app.action.SCHEDULE_EXACT_ALARM_PERMISSION_STATE_CHANGED" />
             </intent-filter>
         </receiver>
     </application>

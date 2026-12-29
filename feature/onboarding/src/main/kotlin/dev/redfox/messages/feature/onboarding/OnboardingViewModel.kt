@@ -25,7 +25,7 @@ class OnboardingViewModel @Inject constructor(
                 if (!currentState.status.hasRuntimePermissions) emit(OnboardingEffect.RequestRuntimePermissions)
 
             OnboardingIntent.BatteryClicked ->
-                if (!currentState.status.isIgnoringBatteryOptimizations) emit(OnboardingEffect.RequestBatteryExemption)
+                if (!currentState.status.isIgnoringBatteryOptimizations) emit(OnboardingEffect.OpenAppSettings)
 
             OnboardingIntent.ContinueClicked -> {
                 if (!currentState.canContinue) return

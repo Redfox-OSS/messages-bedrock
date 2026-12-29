@@ -124,7 +124,8 @@ class ConversationsViewModel @Inject constructor(
     }
 
     private fun checkAccess() {
-        val granted = getDeviceSetupStatus().hasReadSmsPermission
+        // Only as the default SMS app: see NotDefaultScreen.
+        val granted = getDeviceSetupStatus().run { isDefaultSmsApp && hasReadSmsPermission }
         reduce { copy(hasSmsAccess = granted) }
         if (granted) startInboxSync()
     }

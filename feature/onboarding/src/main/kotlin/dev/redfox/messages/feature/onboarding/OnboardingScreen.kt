@@ -85,8 +85,8 @@ fun OnboardingRoute(
                 roleLauncher.launch(roles.createRequestRoleIntent(RoleManager.ROLE_SMS))
             }
             OnboardingEffect.RequestRuntimePermissions -> permissionsLauncher.launch(RuntimePermissions)
-            OnboardingEffect.RequestBatteryExemption -> batteryLauncher.launch(
-                Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS, "package:${context.packageName}".toUri())
+            OnboardingEffect.OpenAppSettings -> batteryLauncher.launch(
+                Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, "package:${context.packageName}".toUri())
             )
             OnboardingEffect.Finished -> onFinished()
         }
@@ -180,7 +180,7 @@ private fun SetupGroup(status: DeviceSetupStatus, onIntent: (OnboardingIntent) -
         SetupRow(
             icon = R.drawable.ic_sms,
             title = "Default SMS app",
-            pending = "Required to send and receive texts",
+            pending = "Lets Messages read, send and keep your texts, on this phone only",
             done = status.isDefaultSmsApp,
             divider = true,
             onClick = { onIntent(OnboardingIntent.DefaultSmsClicked) },
@@ -188,7 +188,7 @@ private fun SetupGroup(status: DeviceSetupStatus, onIntent: (OnboardingIntent) -
         SetupRow(
             icon = R.drawable.ic_contacts,
             title = "Contacts & notifications",
-            pending = "Names, and alerts for new texts",
+            pending = "Names instead of numbers, which SIM you use, and alerts",
             done = status.hasRuntimePermissions,
             divider = true,
             onClick = { onIntent(OnboardingIntent.PermissionsClicked) },
@@ -196,7 +196,7 @@ private fun SetupGroup(status: DeviceSetupStatus, onIntent: (OnboardingIntent) -
         SetupRow(
             icon = R.drawable.ic_battery_full,
             title = "Run in background",
-            pending = "So texts are never delayed",
+            pending = "Optional. In Battery, choose Unrestricted if texts arrive late",
             done = status.isIgnoringBatteryOptimizations,
             divider = false,
             onClick = { onIntent(OnboardingIntent.BatteryClicked) },

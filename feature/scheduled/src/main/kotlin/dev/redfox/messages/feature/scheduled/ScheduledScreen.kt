@@ -1,5 +1,6 @@
 package dev.redfox.messages.feature.scheduled
 
+import dev.redfox.messages.core.ui.components.ExactAlarmOffer
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -147,6 +148,7 @@ fun ScheduledScreen(state: ScheduledState, padding: PaddingValues, onIntent: (Sc
                 ),
                 verticalArrangement = Arrangement.spacedBy(BrSpacing.M),
             ) {
+                item(key = "exact", contentType = "exact") { ExactAlarmOffer() }
                 itemsIndexed(state.items, key = { _, item -> item.id }) { index, message ->
                     ScheduledCard(
                         message = message,

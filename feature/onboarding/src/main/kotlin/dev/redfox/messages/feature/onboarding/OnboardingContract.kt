@@ -27,6 +27,7 @@ sealed interface OnboardingIntent : UiIntent {
 sealed interface OnboardingEffect : UiEffect {
     data object RequestDefaultSmsRole : OnboardingEffect
     data object RequestRuntimePermissions : OnboardingEffect
-    data object RequestBatteryExemption : OnboardingEffect
+    /** The phone's own page for this app, where battery use is set. */
+    data object OpenAppSettings : OnboardingEffect
     data object Finished : OnboardingEffect
 }

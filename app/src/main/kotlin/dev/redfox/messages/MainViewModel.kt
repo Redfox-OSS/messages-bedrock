@@ -2,6 +2,7 @@ package dev.redfox.messages
 
 import androidx.compose.runtime.Immutable
 import dagger.hilt.android.lifecycle.HiltViewModel
+import dev.redfox.messages.core.domain.usecase.GetDeviceSetupStatusUseCase
 import dev.redfox.messages.core.domain.usecase.ObserveSettingsUseCase
 import dev.redfox.messages.core.domain.usecase.ResolveThreadUseCase
 import dev.redfox.messages.core.model.AppSettings
@@ -15,9 +16,14 @@ import javax.inject.Inject
 data class MainState(
     /** Null until the first settings read, so the shell never flashes the wrong start screen or accent. */
     val settings: AppSettings? = null,
+    /** Texts are read and shown only while Messages is the default SMS app. */
+    val isDefaultSmsApp: Boolean = true,
 ) : UiState
 
 sealed interface MainIntent : UiIntent {
+    /** The app came to the front, or the system's default-app dialog closed. */
+    data object Refresh : MainIntent
+
     /**
      * The app was opened to a conversation from outside: a notification (thread known) or
      * another app's `sms:` link (addresses known, maybe a pre-filled [body]). With neither,
@@ -36,7 +42,10 @@ sealed interface MainEffect : UiEffect {
 class MainViewModel @Inject constructor(
     observeSettings: ObserveSettingsUseCase,
     private val resolveThread: ResolveThreadUseCase,
-) : MviViewModel<MainState, MainIntent, MainEffect>(MainState()) {
+    private val getDeviceSetupStatus: GetDeviceSetupStatusUseCase,
+) : MviViewModel<MainState, MainIntent, MainEffect>(
+    MainState(isDefaultSmsApp = getDeviceSetupStatus().isDefaultSmsApp)
+) {
 
     init {
         observeSettings().bind { copy(settings = it) }
@@ -44,11 +53,13 @@ class MainViewModel @Inject constructor(
 
     override suspend fun handle(intent: MainIntent) {
         when (intent) {
+            MainIntent.Refresh -> reduce { copy(isDefaultSmsApp = getDeviceSetupStatus().isDefaultSmsApp) }
             is MainIntent.OpenExternal -> openExternal(intent)
         }
     }
 
     private suspend fun openExternal(intent: MainIntent.OpenExternal) {
+        if (!getDeviceSetupStatus().isDefaultSmsApp) return
         when {
             intent.threadId > 0 -> emit(MainEffect.OpenThread(intent.threadId, intent.addresses, intent.body))
             intent.addresses.isNotEmpty() -> {

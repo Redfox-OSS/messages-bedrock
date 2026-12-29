@@ -8,9 +8,10 @@ app, and it has no internet permission, so your messages never leave the phone. 
 design system: dark surfaces, frosted glass with a lit rim, mid-bright colour that lives inside surfaces,
 and calm motion where nothing overshoots.
 
-This is the Bedrock edition of [Messages](https://github.com/Redfox-OSS/messages). It does everything the
-original does, installs beside it (its package is `dev.redfox.messages.bedrock`), and only one of them can
-be the default SMS app at a time.
+This is the Bedrock edition of [Messages](https://github.com/Redfox-OSS/messages). From 1.1.0 it uses the
+original's package, `dev.redfox.messages`, so it updates that app in place and keeps your settings, starred
+and scheduled messages. Versions 1.0.0 to 1.0.2 were a separate app (`dev.redfox.messages.bedrock`): install
+this one, make it your default SMS app, then remove the old one. Your texts stay on the phone either way.
 
 <p align="center">
   <a href="https://github.com/Redfox-OSS/messages-bedrock/releases/latest"><b>Download the latest APK</b></a>

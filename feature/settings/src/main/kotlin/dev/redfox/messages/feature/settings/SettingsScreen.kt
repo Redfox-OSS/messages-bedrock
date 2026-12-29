@@ -1,5 +1,8 @@
 package dev.redfox.messages.feature.settings
 
+import androidx.core.net.toUri
+import androidx.compose.ui.platform.LocalContext
+import android.content.Intent
 import androidx.annotation.DrawableRes
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.background
@@ -67,6 +70,9 @@ import kotlinx.serialization.Serializable
 
 @Serializable
 data object SettingsKey : NavKey
+
+/** Google Play links here too, so the address must not change. */
+private const val PRIVACY_POLICY = "https://debayan.space/messages/privacy-policy"
 
 @Composable
 fun SettingsRoute(
@@ -144,7 +150,17 @@ fun SettingsScreen(
                         leading = { IconTile(painterResource(R.drawable.ic_sms)) },
                     )
                 }
-                Section("Developer") {
+                Section("About") {
+                    val context = LocalContext.current
+                    // Opens in the browser; Messages itself can't go online.
+                    ListRow(
+                        title = "Privacy policy",
+                        subtitle = "Opens debayan.space in your browser",
+                        leading = { IconTile(painterResource(R.drawable.ic_lock)) },
+                        chevron = true,
+                        divider = true,
+                        onClick = { runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, PRIVACY_POLICY.toUri())) } },
+                    )
                     ListRow(
                         title = "Version",
                         subtitle = versionLabel,

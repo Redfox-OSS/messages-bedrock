@@ -6,7 +6,7 @@ data class DeviceSetupStatus(
     val hasContactsPermission: Boolean,
     val hasNotificationPermission: Boolean,
     val isIgnoringBatteryOptimizations: Boolean,
-    /** Granted with the SMS role, or on its own for a sideloaded app that isn't the default yet. */
+    /** Granted with the SMS role. Not enough on its own: texts are read only while [isDefaultSmsApp]. */
     val hasReadSmsPermission: Boolean = false,
 ) {
     val hasRuntimePermissions: Boolean get() = hasContactsPermission && hasNotificationPermission
