@@ -33,7 +33,7 @@ fun ExactAlarmOffer(modifier: Modifier = Modifier) {
     ListGroup(modifier) {
         ListRow(
             title = "Send on the exact minute",
-            subtitle = "Allow alarms for Messages. Without it, texts can go out 10 minutes late or more",
+            subtitle = "Allow alarms for Postbox. Without it, texts can go out 10 minutes late or more",
             leading = { IconTile(painterResource(R.drawable.ic_schedule)) },
             chevron = true,
             onClick = {

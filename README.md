@@ -1,14 +1,14 @@
-# Messages
+# Postbox
 
 **Open-source alternatives to the apps you use every day, except ours feel way too good.**
 
-Messages is a free, open-source SMS and MMS app for Android. It replaces your phone's default messaging
+Postbox is a free, open-source SMS and MMS app for Android. It replaces your phone's default messaging
 app, and it has no internet permission, so your messages never leave the phone. It's part of
 [Redfox OSS](https://github.com/Redfox-OSS) and built on the [Bedrock](https://github.com/Redfox-OSS/bedrock)
 design system: dark surfaces, frosted glass with a lit rim, mid-bright colour that lives inside surfaces,
 and calm motion where nothing overshoots.
 
-This is the Bedrock edition of [Messages](https://github.com/Redfox-OSS/messages). From 1.1.0 it uses the
+Postbox was called Messages until 1.1.0. It is the Bedrock edition of the original [Messages](https://github.com/Redfox-OSS/messages). From 1.1.0 it uses the
 original's package, `dev.redfox.messages`, so it updates that app in place and keeps your settings, starred
 and scheduled messages. Versions 1.0.0 to 1.0.2 were a separate app (`dev.redfox.messages.bedrock`): install
 this one, make it your default SMS app, then remove the old one. Your texts stay on the phone either way.
@@ -68,7 +68,7 @@ this one, make it your default SMS app, then remove the old one. Your texts stay
 
 ## Design
 
-Messages follows [Bedrock](https://github.com/Redfox-OSS/bedrock)'s rules, and a build check
+Postbox follows [Bedrock](https://github.com/Redfox-OSS/bedrock)'s rules, and a build check
 (`verifyDesignRules`) keeps feature code on them:
 
 - **Frosted glass with a lit rim** for the top bar, nav bar, composer and search; scrolling content
@@ -83,7 +83,7 @@ Messages follows [Bedrock](https://github.com/Redfox-OSS/bedrock)'s rules, and a
 
 ## Privacy
 
-Messages has **no internet permission**. It can't send your messages, contacts or anything else off your
+Postbox has **no internet permission**. It can't send your messages, contacts or anything else off your
 phone, because Android won't let it go online. The manifest goes further and removes the permission, so a
 library can't quietly add it back. MMS still works: Android's own MMS service handles the network side.
 
@@ -91,7 +91,7 @@ No analytics, no ads, no crash reporting, no accounts.
 
 ## Install
 
-Messages needs **Android 13 or newer**. On first launch it asks to become the default SMS app.
+Postbox needs **Android 13 or newer**. On first launch it asks to become the default SMS app.
 
 Download the APK from the [Releases page](https://github.com/Redfox-OSS/messages-bedrock/releases).
 Releases are signed with the same key as the original Messages; the certificate's SHA-256 is:
@@ -144,7 +144,7 @@ and leaves the APK unsigned otherwise. Published releases come from `tools/relea
 
 ## Known limitations
 
-- **No RCS.** Android doesn't let third-party apps send or receive RCS, so Messages is SMS and MMS only.
+- **No RCS.** Android doesn't let third-party apps send or receive RCS, so Postbox is SMS and MMS only.
   If RCS is on for your number, people's messages may go to Google Messages instead. Turn RCS off to get
   them as SMS and MMS.
 - **Business chatbot cards** that arrive as MMS are shown read-only. Their reply buttons need RCS, and
@@ -165,5 +165,5 @@ Issues and pull requests are welcome. Please read the org-wide guides first:
 
 ## License
 
-Messages is licensed under the [GNU General Public License v3.0](LICENSE). It includes AOSP's MMS PDU
+Postbox is licensed under the [GNU General Public License v3.0](LICENSE). It includes AOSP's MMS PDU
 code, which is Apache 2.0; see [core/mms/NOTICE](core/mms/NOTICE).

@@ -27,7 +27,7 @@ fun NotDefaultScreen(onRefresh: () -> Unit) {
         EmptyState(
             icon = painterResource(R.drawable.ic_sms),
             title = "Another app has your texts",
-            message = "Messages can read and send texts only while it's your default SMS app. Your conversations are safe and come back when you switch.",
+            message = "Postbox can read and send texts only while it's your default SMS app. Your conversations are safe and come back when you switch.",
             actionLabel = "Make it the default",
             onAction = {
                 role.launch(context.getSystemService(RoleManager::class.java).createRequestRoleIntent(RoleManager.ROLE_SMS))

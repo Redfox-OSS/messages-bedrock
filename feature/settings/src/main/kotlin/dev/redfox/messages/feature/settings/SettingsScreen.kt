@@ -72,7 +72,7 @@ import kotlinx.serialization.Serializable
 data object SettingsKey : NavKey
 
 /** Google Play links here too, so the address must not change. */
-private const val PRIVACY_POLICY = "https://debayan.space/messages/privacy-policy"
+private const val PRIVACY_POLICY = "https://debayan.space/postbox/privacy-policy"
 
 @Composable
 fun SettingsRoute(
@@ -146,7 +146,7 @@ fun SettingsScreen(
                 Section("Setup") {
                     ListRow(
                         title = "Default SMS app",
-                        subtitle = if (state.isDefaultSmsApp) "Messages is the default" else "Another app receives texts",
+                        subtitle = if (state.isDefaultSmsApp) "Postbox is the default" else "Another app receives texts",
                         leading = { IconTile(painterResource(R.drawable.ic_sms)) },
                     )
                 }

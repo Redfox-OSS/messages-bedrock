@@ -140,7 +140,7 @@ fun OnboardingScreen(
                 exit = BrTransitions.collapseOut,
             ) {
                 Text(
-                    "Set Messages as your default SMS app to continue",
+                    "Set Postbox as your default SMS app to continue",
                     style = type.caption,
                     color = colors.textTertiary,
                     modifier = Modifier.padding(top = BrSpacing.M)
@@ -164,7 +164,7 @@ private fun WelcomeCard(modifier: Modifier = Modifier) {
             iconSize = 24.dp,
         )
         Spacer(Modifier.height(BrSpacing.XL))
-        Text("Messages", style = type.title, color = colors.textPrimary)
+        Text("Postbox", style = type.title, color = colors.textPrimary)
         Spacer(Modifier.height(BrSpacing.XS))
         Text(
             "Fast, private SMS & MMS. Three quick steps and you're in.",
@@ -180,7 +180,7 @@ private fun SetupGroup(status: DeviceSetupStatus, onIntent: (OnboardingIntent) -
         SetupRow(
             icon = R.drawable.ic_sms,
             title = "Default SMS app",
-            pending = "Lets Messages read, send and keep your texts, on this phone only",
+            pending = "Lets Postbox read, send and keep your texts, on this phone only",
             done = status.isDefaultSmsApp,
             divider = true,
             onClick = { onIntent(OnboardingIntent.DefaultSmsClicked) },

@@ -168,7 +168,7 @@ fun ConversationsScreen(
     val colors = BedrockTheme.colors
     val settled = conversations.loadState.refresh is LoadState.NotLoading && !state.isIndexing
     BackHandler(enabled = state.isSelecting) { onIntent(ConversationsIntent.ClearSelection) }
-    val title = if (state.isSelecting) "${state.selected.size} selected" else "Messages"
+    val title = if (state.isSelecting) "${state.selected.size} selected" else "Postbox"
     val listState = rememberLazyListState()
     val listCollapse = rememberTopBarCollapse(listState)
     // The access prompt doesn't scroll: its title stays large and the bar stays clear.
@@ -296,7 +296,7 @@ private fun statusBarTop(): Dp = WindowInsets.statusBars.asPaddingValues().calcu
 private fun InboxHeader(title: String, collapse: State<Float>, actions: @Composable () -> Unit) {
     val colors = BedrockTheme.colors
     val type = BedrockTheme.typography
-    val selecting = title != "Messages"
+    val selecting = title != "Postbox"
     Row(
         Modifier
             .fillMaxWidth()
