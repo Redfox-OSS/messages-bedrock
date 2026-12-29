@@ -1,0 +1,44 @@
+<!doctype html><meta charset="utf-8">
+<!-- Google Play images for Messages: the app's own manifest line on paper, and one red pen stroke that strikes INTERNET out in the first
+     image, then runs on under every headline. store.html?set=phone|feature|icon, rendered by render.mjs. -->
+<style>
+@font-face{font-family:G;src:url(/fonts/schibsted-grotesk-latin-wght-normal.woff2);font-weight:400 900}
+@font-face{font-family:M;src:url(/fonts/jetbrains-mono-latin-wght-normal.woff2);font-weight:100 800}
+*{box-sizing:border-box;margin:0;padding:0}html,body{background:#fff}
+body{font-family:G,sans-serif;color:#0A2A86;position:relative;overflow:hidden}
+.t{position:absolute;top:0;overflow:hidden}
+h1{position:absolute;font-weight:600;letter-spacing:-.04em;line-height:1.05;white-space:nowrap}h1 span{display:block;width:max-content}
+.code{position:absolute;font-family:M;color:#435A9E;letter-spacing:-.03em;white-space:nowrap}.word{position:absolute;font-family:M;font-weight:600;letter-spacing:-.05em;line-height:1;white-space:nowrap}.red{color:#D8291C;font-weight:500}
+.dev{position:absolute;background:linear-gradient(160deg,#4a4d57,#17181c 45%,#34363d);box-shadow:inset 0 0 0 2px rgba(255,255,255,.14),0 34px 70px rgba(10,42,134,.22),0 6px 16px rgba(10,42,134,.16)}
+.dev img{display:block;width:100%;height:100%}
+svg.pen{position:absolute;left:0;top:0;overflow:visible}svg.pen path{fill:none;stroke:#D8291C;stroke-linecap:round;stroke-linejoin:round}
+</style><body></body><script>
+const set=new URLSearchParams(location.search).get('set')||'phone',px=n=>n+'px',body=document.body;
+const el=(p,tag,c,s,html)=>{const e=document.createElement(tag);e.className=c||'';Object.assign(e.style,s);if(html)e.innerHTML=html;p.append(e);return e};
+const phone=(p,src,x,y,w)=>{const pad=w*.018,h=(w-2*pad)*2340/1080+2*pad,d=el(p,'div','dev',{left:px(x),top:px(y),width:px(w),height:px(h),padding:px(pad),borderRadius:px(w*.135)});const i=el(d,'img','',{borderRadius:px(w*.117)});i.src='/raw/'+src+'.png'};
+// a smooth line through points (Catmull-Rom), so the stroke reads as one movement of the hand
+const curve=P=>{let d=`M${P[0][0]} ${P[0][1]}`;for(let i=0;i<P.length-1;i++){const a=P[i-1]||P[i],b=P[i],c=P[i+1],e=P[i+2]||c;d+=`C${b[0]+(c[0]-a[0])/6} ${b[1]+(c[1]-a[1])/6} ${c[0]-(e[0]-b[0])/6} ${c[1]-(e[1]-b[1])/6} ${c[0]} ${c[1]}`}return d};
+const pen=(P,w,W,H)=>{const s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('class','pen');s.setAttribute('width',W);s.setAttribute('height',H);const p=document.createElementNS(s.namespaceURI,'path');p.setAttribute('d',curve(P));p.setAttribute('stroke-width',w);s.append(p);return s};
+const S=[['inbox','An SMS app that','can’t go online.'],['thread','A calm place','to text back.'],['otp','Codes, ready','to copy.'],['search','Find it by','half a word.'],['schedule','Write it now,','send it later.'],['starred','Keep the ones','that matter.'],['settings','Set it up','your way.'],['setup','Nothing leaves','but your texts.']];
+async function draw(){
+ await Promise.all(['600 90px G','500 40px M','600 200px M'].map(f=>document.fonts.load(f)));
+ if(set==='phone'){const w=1080,h=1920,W=w*8;body.style.cssText=`width:${W}px;height:${h}px`;const P=[];
+  const under=[];
+  S.forEach(([src,a,b],i)=>{const t=el(body,'div','t',{left:px(i*w),width:px(w),height:px(h)});
+   const H=el(t,'h1','',{left:'76px',top:'92px',fontSize:'118px'},`<span>${a}</span><span>${b}</span>`),r=H.lastChild.getBoundingClientRect();
+   if(i===0){el(t,'p','code',{left:'78px',top:'392px',fontSize:'31px'},'&lt;uses-permission android:name="…permission.');const g=el(t,'p','word',{left:'64px',top:'430px',fontSize:'216px'},'INTERNET');el(t,'p','code',{left:'78px',top:'672px',fontSize:'31px'},'" <span class="red">tools:node="remove"</span> /&gt;');const q=g.getBoundingClientRect(),y=q.top+q.height*.52;
+     P.push([q.left-26,y+22],[q.left+q.width*.2,y+2],[q.left+q.width*.42,y+8],[q.left+q.width*.64,y-14],[q.left+q.width*.84,y-10],[q.left+q.width+16,y-34]);phone(t,src,170,764,740)}
+   else{const y=r.bottom+18,x0=i*w+70,x1=r.right+8;P.push([x0+10,y+4],[x0+(x1-x0)*.5,y+8],[x1,y-3]);
+     if(i===2||i===5){const cx=x1+120,R=44;for(let k=0;k<=9;k++){const g=Math.PI/2-k*Math.PI*2/8;P.push([cx+k*7+R*Math.cos(g),y-R-4+R*Math.sin(g)])}} // a flourish where there is room
+     if(i===7)P.push();phone(t,src,(w-662)/2,452,662)}});
+  body.append(pen(P,17,W,h));
+  document.querySelectorAll('.t').forEach(t=>t.querySelectorAll('.dev').forEach(d=>d.style.zIndex=2));
+ }else if(set==='feature'){body.style.cssText='width:1024px;height:500px';
+  el(body,'h1','',{left:'56px',top:'44px',fontSize:'54px'},'An SMS app that can’t go online.');el(body,'p','code',{left:'58px',top:'142px',fontSize:'22px'},'&lt;uses-permission android:name="android.permission.');
+  const g=el(body,'p','word',{left:'46px',top:'176px',fontSize:'207px'},'INTERNET'),q=g.getBoundingClientRect(),y=q.top+q.height*.52;el(body,'p','code',{left:'58px',top:'420px',fontSize:'22px'},'" <span class="red">tools:node="remove"</span> /&gt;');
+  body.append(pen([[q.left-14,y+20],[q.left+q.width*.2,y+2],[q.left+q.width*.42,y+8],[q.left+q.width*.64,y-12],[q.left+q.width*.84,y-8],[q.left+q.width+16,y-30]],17,1024,500));
+ }else{body.style.cssText='width:512px;height:512px';body.innerHTML='<svg width="512" height="512" viewBox="18 18 72 72"><defs><radialGradient id="a" gradientUnits="userSpaceOnUse" cx="24" cy="20" r="96"><stop offset="0" stop-color="#4E9CEA"/><stop offset=".5" stop-color="#4E9CEA" stop-opacity=".75"/><stop offset="1" stop-color="#4E9CEA" stop-opacity="0"/></radialGradient><radialGradient id="b" gradientUnits="userSpaceOnUse" cx="100" cy="100" r="78"><stop offset="0" stop-color="#2440A8"/><stop offset=".5" stop-color="#2440A8" stop-opacity=".75"/><stop offset="1" stop-color="#2440A8" stop-opacity="0"/></radialGradient></defs><path fill="#2F62B8" d="M0 0h108v108H0z"/><path fill="url(#a)" d="M0 0h108v108H0z"/><path fill="url(#b)" d="M0 0h108v108H0z"/><path d="M48,39H60A12,12 0,0 1,72 51V57A12,12 0,0 1,60 69H36V51A12,12 0,0 1,48 39Z M47,51.5H61 M47,58.5H55" fill="none" stroke="#F3F2EF" stroke-width="4.25" stroke-linecap="round" stroke-linejoin="round"/></svg>'}
+ await Promise.all([...document.images].map(i=>i.decode()));
+}
+window.ready=draw();
+</script>
